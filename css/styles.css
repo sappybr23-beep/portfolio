@@ -751,3 +751,33 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .cursor-chip__label { transition: none; }
 }
+
+/* ---------- стекло у краёв при прокрутке (js/glass.js) ---------- */
+.scroll-fade { display: none; }   /* прежнее затухание заменено стеклом */
+.glass {
+  position: fixed;
+  left: 0;
+  height: 96px;
+  z-index: 4;
+  pointer-events: none;
+  visibility: hidden;
+}
+.glass--top { top: 0; }
+.glass--bottom { bottom: 0; }
+/* прозрачность — на слоях: на родителе она отключила бы backdrop-filter */
+.glass__layer { position: absolute; inset: 0; opacity: var(--glass, 0); }
+.glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* лента и кейсы доходят до краёв окна, чтобы стекло было у самого края */
+@media (min-width: 901px) {
+  .feed, .doc { top: 0; height: 100vh; margin-top: calc(var(--page-pad) * -1); margin-bottom: calc(var(--page-pad) * -1); }
+  .feed { padding-top: calc(var(--page-pad) + var(--s4)); }
+  .doc-scroll { padding-top: calc(var(--page-pad) + var(--s4)); }
+  .doc-bar { top: calc(var(--page-pad) + var(--s4)); }
+}
+@media (max-width: 900px) {
+  .doc-bar { background: transparent; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { display: none; }
+}
