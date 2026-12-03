@@ -752,31 +752,33 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
   .cursor-chip__label { transition: none; }
 }
 
-/* ---------- стекло у краёв при прокрутке (js/glass.js) ---------- */
+/* ---------- стекло у краёв экрана (js/glass.js) ---------- */
+:root { --glass-h: 108px; --top-pad: 90px; }
 .scroll-fade { display: none; }   /* прежнее затухание заменено стеклом */
-.glass {
-  position: fixed;
-  left: 0;
-  height: 96px;
-  z-index: 4;
-  pointer-events: none;
-  visibility: hidden;
-}
-.glass--top { top: 0; }
-.glass--bottom { bottom: 0; }
-/* прозрачность — на слоях: на родителе она отключила бы backdrop-filter */
-.glass__layer { position: absolute; inset: 0; opacity: var(--glass, 0); }
+.glass { position: fixed; left: 0; height: var(--glass-h); z-index: 4; pointer-events: none; }
+.glass--top { top: -12px; }
+.glass--bottom { bottom: -12px; }
+.glass--lens { bottom: 0; }
+.glass__layer { position: absolute; inset: 0; }
 .glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* запас, чтобы начало и конец страницы не были размыты */
+.feed-inner, .doc-col { padding-bottom: var(--glass-h); }
 
 /* лента и кейсы доходят до краёв окна, чтобы стекло было у самого края */
 @media (min-width: 901px) {
   .feed, .doc { top: 0; height: 100vh; margin-top: calc(var(--page-pad) * -1); margin-bottom: calc(var(--page-pad) * -1); }
-  .feed { padding-top: calc(var(--page-pad) + var(--s4)); }
-  .doc-scroll { padding-top: calc(var(--page-pad) + var(--s4)); }
+  .feed, .doc-scroll { padding-top: var(--top-pad); }
   .doc-bar { top: calc(var(--page-pad) + var(--s4)); }
+}
+/* левая колонка на одной линии с лентой (на низких окнах — выше, чтобы всё влезло) */
+@media (min-width: 901px) and (min-height: 740px) {
+  .sidebar { padding-top: calc(var(--top-pad) - var(--page-pad)); }
 }
 @media (max-width: 900px) {
   .doc-bar { background: transparent; }
+  .main-grid { padding-top: calc(var(--top-pad) - var(--page-pad) - var(--s4)); }
+  .feed-inner { padding-bottom: var(--glass-h); }
+  .doc-col { padding-bottom: var(--glass-h); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass { display: none; }
