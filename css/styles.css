@@ -753,11 +753,11 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
 }
 
 /* ---------- стекло у краёв экрана (js/glass.js) ---------- */
-:root { --glass-h: 108px; --top-pad: 90px; }
+:root { --glass-h: 96px; --top-pad: 90px; }
 .scroll-fade { display: none; }   /* прежнее затухание заменено стеклом */
-.glass { position: fixed; left: 0; height: var(--glass-h); z-index: 4; pointer-events: none; }
-.glass--top { top: -12px; }
-.glass--bottom { bottom: -12px; }
+.glass { position: fixed; left: 0; right: 0; height: var(--glass-h); z-index: 4; pointer-events: none; }
+.glass--top { top: 0; }
+.glass--bottom { bottom: 0; }
 .glass--lens { bottom: 0; }
 .glass__layer { position: absolute; inset: 0; }
 .glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -771,6 +771,7 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
   .doc-bar { top: calc(var(--page-pad) + var(--s4)); }
 }
 /* левая колонка на одной линии с лентой (на низких окнах — выше, чтобы всё влезло) */
+@media (min-width: 901px) { .sidebar { z-index: 5; } }   /* стекло на всю ширину — под левой колонкой */
 @media (min-width: 901px) and (min-height: 740px) {
   .sidebar { padding-top: calc(var(--top-pad) - var(--page-pad)); }
 }

@@ -10,11 +10,12 @@
   if (!panel || !window.CSS ||
       !(CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'))) return;
 
-  var mobile = window.matchMedia('(max-width: 900px)');
   var canRefract = !!(navigator.userAgentData && CSS.supports('backdrop-filter', 'url("#a")'));
   var LENS_H = 44;   /* высота линзы */
 
-  var BLUR = [[3, 0, 20, 40, 60], [4.5, 20, 40, 60, 80], [6, 40, 60, 80, 100], [7.5, 60, 80, 100, 100], [9, 80, 100, 100, 100]];
+  /* слой: сила размытия и границы маски в % высоты. Слои не выходят за край окна:
+     иначе в размытие подмешивается темнота из-под панели браузера */
+  var BLUR = [[3, 0, 22.5, 45, 67.5], [4.5, 22.5, 45, 67.5, 90], [6, 45, 67.5, 90, 112.5], [7.5, 67.5, 90, 112.5, 112.5], [9, 90, 112.5, 112.5, 112.5]];
   function add(parent, cls) {
     var d = document.createElement('div');
     d.className = cls;
@@ -25,7 +26,7 @@
   function gradual(box, dir) {
     BLUR.forEach(function (b, i) {
       var layer = add(box, 'glass__layer');
-      var end = i >= 3 ? 'black 100%' : 'black ' + b[3] + '%, transparent ' + b[4] + '%';
+      var end = i >= 3 ? 'black 113%' : 'black ' + b[3] + '%, transparent ' + b[4] + '%';
       var mask = 'linear-gradient(' + dir + ', transparent ' + b[1] + '%, black ' + b[2] + '%, ' + end + ')';
       layer.style.webkitMaskImage = layer.style.maskImage = mask;
       layer.style.webkitBackdropFilter = layer.style.backdropFilter = 'blur(' + b[0] + 'px)';
@@ -76,12 +77,9 @@
     return c.toDataURL();
   }
 
-  var boxes = [].slice.call(panel.querySelectorAll('.glass'));
   var width = -1;
   function layout() {
-    var left = 0, w = document.documentElement.clientWidth;
-    if (!mobile.matches) { var r = panel.getBoundingClientRect(); left = r.left; w = r.width; }
-    boxes.forEach(function (el) { el.style.left = left + 'px'; el.style.width = w + 'px'; });
+    var w = document.documentElement.clientWidth;
     if (filter && w !== width) {
       filter.setAttribute('width', w);
       image.setAttribute('width', w);
