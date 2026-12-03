@@ -1,5 +1,5 @@
 /* ============================================================
-   Стекло у краёв экрана (как на hanumatori.com), видно всегда:
+   Стекло у краёв экрана (как на hanumatori.com), сверху — с начала прокрутки:
    — сверху и снизу размытие, которое плавно усиливается к краю;
    — снизу ещё «линза»: картинка изгибается у самого края.
    Изгиб (SVG-фильтр в backdrop-filter) умеют только Chrome/Edge и т.п.,
@@ -86,6 +86,19 @@
     }
     width = w;
   }
+
+  /* в самом начале страницы верхнее размытие скрыто, чтобы не задевать первую обложку */
+  var FADE = 45, frame = 0;
+  var scroller = panel.classList.contains('feed') ? panel : panel.querySelector('.doc-scroll');
+  function update() {
+    frame = 0;
+    var y = Math.max(scroller.scrollTop, window.pageYOffset || 0);
+    top.style.setProperty('--glass', Math.max(0, Math.min(1, y / FADE)).toFixed(3));
+  }
+  document.addEventListener('scroll', function () {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true, capture: true });
+  update();
 
   window.addEventListener('resize', layout);
   window.addEventListener('load', layout);

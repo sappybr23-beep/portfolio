@@ -753,13 +753,13 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
 }
 
 /* ---------- стекло у краёв экрана (js/glass.js) ---------- */
-:root { --glass-h: 96px; --top-pad: 90px; }
+:root { --glass-h: 96px; --top-pad: 45px; }
 .scroll-fade { display: none; }   /* прежнее затухание заменено стеклом */
 .glass { position: fixed; left: 0; right: 0; height: var(--glass-h); z-index: 4; pointer-events: none; }
 .glass--top { top: 0; }
 .glass--bottom { bottom: 0; }
 .glass--lens { bottom: 0; }
-.glass__layer { position: absolute; inset: 0; }
+.glass__layer { position: absolute; inset: 0; opacity: var(--glass, 1); }   /* прозрачность на слоях: на родителе она отключила бы размытие */
 .glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* запас, чтобы начало и конец страницы не были размыты */
 .feed-inner, .doc-col { padding-bottom: var(--glass-h); }
@@ -772,7 +772,7 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
 }
 /* левая колонка на одной линии с лентой (на низких окнах — выше, чтобы всё влезло) */
 @media (min-width: 901px) { .sidebar { z-index: 5; } }   /* стекло на всю ширину — под левой колонкой */
-@media (min-width: 901px) and (min-height: 740px) {
+@media (min-width: 901px) and (min-height: 700px) {
   .sidebar { padding-top: calc(var(--top-pad) - var(--page-pad)); }
 }
 @media (max-width: 900px) {
