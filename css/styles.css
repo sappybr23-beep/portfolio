@@ -717,3 +717,37 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .contact-overlay, .contact-dialog, .contact-btn { transition-duration: 0.01ms; }
 }
+
+/* ---------- чип-курсор на обложках проектов ---------- */
+.cursor-chip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 900;
+  display: none;
+  pointer-events: none;
+}
+.cursor-chip__label {
+  display: block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #000;
+  color: #fafafa;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);   /* видно и на тёмных обложках */
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.cursor-chip.is-visible .cursor-chip__label { opacity: 1; transform: translate(-50%, -50%); }
+@media (hover: hover) and (pointer: fine) {
+  .cursor-chip { display: block; }
+  :root.has-cursor-chip:root body .work-thumb[data-chip-en],
+  :root.has-cursor-chip:root body .work-thumb[data-chip-en] * { cursor: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-chip__label { transition: none; }
+}
