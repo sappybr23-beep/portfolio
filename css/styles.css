@@ -609,16 +609,16 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
   padding: 0 32px;
   border: 0;
   border-radius: 10px;
-  background: #f8f8f8;   /* серая, как .btn--light: в тёмной теме не меняется */
-  color: #1e1e1e;
+  background: var(--ink);   /* чёрная, в тёмной теме инвертируется */
+  color: var(--bg);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
-  transition: transform 0.1s ease-out, background 0.15s ease;
+  transition: transform 0.1s ease-out, opacity 0.15s ease;
 }
-.contact-btn:hover { background: #ededed; }
+.contact-btn:hover { opacity: 0.85; }
 .contact-btn:active { transform: scale(0.99); }
 .has-kbd { position: relative; text-decoration: none; }
 /* подсказка клавиши «C» — только там, где есть клавиатура и мышь */
@@ -632,10 +632,11 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
   transform: translateY(-50%);
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(30, 30, 30, 0.14);
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
   border-bottom-width: 3px;
   border-radius: 8px;
-  color: rgba(30, 30, 30, 0.6);
+  color: inherit;
+  opacity: 0.7;
   font: inherit;
   font-size: 11px;
   font-weight: 500;
@@ -720,8 +721,46 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
 /* ---------- текст слева: отступы как на dmvdsgn.com (размер текста прежний) ---------- */
 .sidebar { gap: 24px; }
 .sidebar > .stack { gap: 32px; }             /* аватар → текст */
-.sidebar > .stack > .stack { gap: 24px; }    /* между блоками текста */
+.sidebar > .stack > .stack { gap: 48px; }    /* между блоками текста */
 .sidebar > .stack > .stack > .stack { gap: 0; }  /* внутри блока — сплошной абзац */
 @media (max-width: 900px) {
   .sidebar { gap: 24px; }
 }
+
+/* ---------- «экспериментирую с» + плашка проекта (как на dmvdsgn.com) ---------- */
+.lab-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+.lab-sep { margin-left: -4px; }   /* запятая вплотную к «claude code» */
+.lab-tool { display: inline-flex; align-items: center; gap: 3px; }
+.lab-tool img { width: 18px; height: 18px; display: block; }
+.lab-tool--claude { color: #d97757; }
+.lab-tool--codex {
+  background: linear-gradient(#b1a7ff, #7a9dff 50%, #3941ff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-theme="dark"] .lab-tool--claude { color: #e88e70; }
+:root[data-theme="dark"] .lab-tool--codex { background-image: linear-gradient(#c6beff, #a7bcff 50%, #959bff); }
+.experiment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 20px;
+  background: #f8f8f8;   /* серый, как .btn--light */
+  color: #1e1e1e;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.experiment:hover { background: #ededed; }
+.experiment-icon { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; object-fit: cover; }
+.experiment-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; line-height: 18.2px; letter-spacing: -0.01em; }
+.experiment-description { color: #767676; }
+/* кнопка «написать» — в самом низу левой колонки (на компьютере) */
+@media (min-width: 901px) {
+  .sidebar-links { margin-top: auto; }
+  /* на низких окнах левая колонка прокручивается, а не обрезает кнопку */
+  .sidebar { overflow-y: auto; scrollbar-width: none; }
+  .sidebar::-webkit-scrollbar { display: none; }
+}
+.lab .experiment + .experiment { margin-top: 8px; }
