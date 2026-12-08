@@ -764,3 +764,7 @@ html.lightbox-open .cursor-shadow { opacity: 0; }
   .sidebar::-webkit-scrollbar { display: none; }
 }
 .lab .experiment + .experiment { margin-top: 8px; }
+/* тёмная тема: плашки проектов тёмно-серые, а не белые */
+:root[data-theme="dark"] .experiment { background: #1a1a1a; color: #f4f4f4; }
+:root[data-theme="dark"] .experiment:hover { background: #242424; }
+:root[data-theme="dark"] .experiment-description { color: #8c8c8c; }
